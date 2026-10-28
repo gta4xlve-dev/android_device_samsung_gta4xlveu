@@ -251,6 +251,11 @@ PRODUCT_PACKAGES += \
     android.hardware.secure_element@1.2.vendor \
     android.system.net.netd@1.1.vendor
 
+# RIL
+PRODUCT_PACKAGES += \
+    android.hardware.radio-service.samsung \
+    secril_config_svc
+
 # Rootdir
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/bin/init.class_main.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.class_main.sh \
