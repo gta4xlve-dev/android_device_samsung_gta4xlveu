@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 soong_config_module_type {
     name: "p613_dolby_cc_defaults",
     module_type: "cc_defaults",

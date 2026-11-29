@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+
 """Stage the Dolby decoder inputs from an extracted SM-P613 stock vendor partition."""
 
 import argparse

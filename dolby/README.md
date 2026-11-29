@@ -30,3 +30,18 @@ For this device-tree integration, run a clean build with the stock libraries
 staged. Check the codec list for all three MIME types and play an example of
 each in Plex. Confirm the audio playback mode in Plex and look for allocation
 of the component in Android logcat.
+
+## Source attribution
+
+- `service.cpp` adapts the Android Open Source Project's
+  [vendor Codec2 service](https://android.googlesource.com/platform/frameworks/av/+/refs/heads/main/media/codec2/hal/services/vendor.cpp).
+- `p613-codec2-arm64.policy` comes from the AOSP
+  [ARM64 vendor Codec2 policy](https://android.googlesource.com/platform/frameworks/av/+/refs/heads/main/media/codec2/hal/services/seccomp_policy/android.hardware.media.c2-default-arm64.policy).
+  Its policy rules are unchanged.
+- `media_codecs_p613_dolby.xml` adapts the `DOLBY_UDC` block from Samsung's
+  SM-P613 stock `vendor/etc/media_codecs_dolby_audio.xml` and retains its AOSP
+  and Dolby Laboratories notices.
+
+The Apache 2.0 license in this directory covers the source files identified
+by their notices or SPDX tags. The staged firmware libraries retain their own
+licensing terms.

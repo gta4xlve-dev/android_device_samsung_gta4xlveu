@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+
 service vendor.p613-codec2 /vendor/bin/p613_codec2_probe/p613_codec2_probe
     class hal
     user mediacodec
