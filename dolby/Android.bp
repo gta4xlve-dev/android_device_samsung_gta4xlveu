@@ -1,0 +1,152 @@
+soong_config_module_type {
+    name: "p613_dolby_cc_defaults",
+    module_type: "cc_defaults",
+    config_namespace: "p613_dolby",
+    bool_variables: ["enabled"],
+    properties: ["enabled"],
+}
+
+p613_dolby_cc_defaults {
+    name: "p613_dolby_build_defaults",
+    soong_config_variables: {
+        enabled: {
+            enabled: true,
+            conditions_default: {
+                enabled: false,
+            },
+        },
+    },
+}
+
+cc_defaults {
+    name: "p613_stock_codec2_defaults",
+    defaults: ["p613_dolby_build_defaults"],
+    vendor: true,
+    compile_multilib: "64",
+    relative_install_path: "p613_codec2_probe",
+    stl: "libc++",
+}
+
+cc_binary {
+    name: "p613_codec2_probe",
+    defaults: ["p613_stock_codec2_defaults"],
+    srcs: ["service.cpp"],
+    init_rc: ["p613-codec2.rc"],
+    vintf_fragments: ["p613-codec2.xml"],
+    ldflags: [
+        "-Wl,--no-as-needed",
+        "-Wl,--enable-new-dtags",
+        "-Wl,-rpath,/vendor/lib64/p613_codec2_probe/legacy:/vendor/lib64/p613_codec2_probe",
+    ],
+    required: [
+        "p613_codec2_seccomp_policy",
+    ],
+    shared_libs: [
+        "p613_legacy_stagefright",
+        "android.hardware.media.bufferpool@2.0",
+        "android.hardware.media.c2@1.0",
+        "libavservices_minijail",
+        "libbase",
+        "libbinder",
+        "libcodec2",
+        "libcodec2_hidl@1.0",
+        "libcodec2_vndk",
+        "libhidlbase",
+        "libutils",
+        "p613_codec2_store_compat",
+        "p613_stock_decoder_config",
+        "p613_stock_eac3_decoder",
+        "p613_stock_profile_storage",
+        "p613_stock_soft_common",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "p613_legacy_stagefright",
+    defaults: ["p613_dolby_build_defaults"],
+    vendor: true,
+    compile_multilib: "64",
+    relative_install_path: "p613_codec2_probe/legacy",
+    stl: "libc++",
+    stem: "libstagefright_foundation",
+    srcs: ["blobs/libstagefright_foundation.so"],
+    strip: { none: true },
+    shared_libs: ["libcutils", "liblog", "libutils"],
+}
+
+prebuilt_etc {
+    name: "p613_codec2_seccomp_policy",
+    vendor: true,
+    sub_dir: "seccomp_policy",
+    src: "p613-codec2-arm64.policy",
+    filename_from_src: true,
+}
+
+cc_library_shared {
+    name: "p613_codec2_store_compat",
+    defaults: ["p613_stock_codec2_defaults"],
+    stem: "libSecC2ComponentStore",
+    srcs: ["store_compat.cpp"],
+}
+
+cc_prebuilt_library_shared {
+    name: "p613_stock_eac3_decoder",
+    defaults: ["p613_stock_codec2_defaults"],
+    stem: "libcodec2_soft_eac3dec",
+    srcs: ["blobs/libcodec2_soft_eac3dec.so"],
+    strip: { none: true },
+    shared_libs: [
+        "libbase",
+        "libcodec2",
+        "libcodec2_vndk",
+        "libcutils",
+        "liblog",
+        "libstagefright_foundation",
+        "libutils",
+        "p613_codec2_store_compat",
+        "p613_stock_decoder_config",
+        "p613_stock_profile_storage",
+        "p613_stock_soft_common",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "p613_stock_soft_common",
+    defaults: ["p613_stock_codec2_defaults"],
+    stem: "libcodec2_soft_common",
+    srcs: ["blobs/libcodec2_soft_common.so"],
+    strip: { none: true },
+    shared_libs: [
+        "libbase",
+        "libcodec2",
+        "libcodec2_vndk",
+        "libcutils",
+        "liblog",
+        "libsfplugin_ccodec_utils",
+        "libstagefright_foundation",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "p613_stock_decoder_config",
+    defaults: ["p613_stock_codec2_defaults"],
+    stem: "libdeccfg",
+    srcs: ["blobs/libdeccfg.so"],
+    strip: { none: true },
+    shared_libs: [
+        "libcutils",
+        "liblog",
+        "libutils",
+        "p613_stock_profile_storage",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "p613_stock_profile_storage",
+    defaults: ["p613_stock_codec2_defaults"],
+    stem: "libprofileparamstorage",
+    srcs: ["blobs/libprofileparamstorage.so"],
+    strip: { none: true },
+    shared_libs: ["libcutils", "liblog", "libutils", "libxml2"],
+}

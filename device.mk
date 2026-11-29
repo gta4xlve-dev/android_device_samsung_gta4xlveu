@@ -299,6 +299,22 @@ PRODUCT_PACKAGES += \
 # Shipping level
 PRODUCT_SHIPPING_API_LEVEL := 30
 
+# Optional SM-P613 Dolby Codec2 service
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/dolby/media_codecs_p613_dolby.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_p613_dolby.xml
+
+p613_dolby_blobs := \
+    libcodec2_soft_eac3dec.so \
+    libcodec2_soft_common.so \
+    libdeccfg.so \
+    libprofileparamstorage.so \
+    libstagefright_foundation.so
+ifeq ($(words $(wildcard $(addprefix $(LOCAL_PATH)/dolby/blobs/,$(p613_dolby_blobs)))),$(words $(p613_dolby_blobs)))
+$(call soong_config_set,p613_dolby,enabled,true)
+PRODUCT_PACKAGES += p613_codec2_probe
+endif
+p613_dolby_blobs :=
+
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
