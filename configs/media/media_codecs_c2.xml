@@ -268,5 +268,6 @@
             <Feature name="can-swap-width-height" value="1" />
         </MediaCodec>
     </Encoders>
+    <Include href="media_codecs_p613_dolby.xml" />
 </Included>
 
