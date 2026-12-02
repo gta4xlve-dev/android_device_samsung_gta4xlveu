@@ -73,6 +73,10 @@ PRODUCT_PACKAGES += \
     android.hardware.camera.provider@2.6.vendor \
     libexif.vendor
 
+# CarrierSettings
+PRODUCT_PACKAGES += \
+    CarrierSettingsResCommon
+
 # Display
 PRODUCT_PACKAGES += \
     android.hardware.graphics.composer@2.4-service \
@@ -134,6 +138,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     libjson \
     libjsoncpp.vendor
+
+# IMS
+$(call inherit-product, hardware/lineage/generic-ims/ims.mk)
 
 # ION
 $(call soong_config_set_bool,libion,legacy_impl,true)
@@ -250,6 +257,11 @@ PRODUCT_PACKAGES += \
     android.hardware.radio.deprecated@1.0.vendor \
     android.hardware.secure_element@1.2.vendor \
     android.system.net.netd@1.1.vendor
+
+# RIL
+PRODUCT_PACKAGES += \
+    android.hardware.radio-service.samsung \
+    secril_config_svc
 
 # Rootdir
 PRODUCT_COPY_FILES += \

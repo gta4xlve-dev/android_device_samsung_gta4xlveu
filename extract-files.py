@@ -30,6 +30,7 @@ namespace_imports = [
     "device/samsung/gta4xlveu",
     "hardware/qcom-caf/wlan",
     "hardware/qcom-caf/sm8150",
+    "hardware/samsung",
     "vendor/qcom/opensource/commonsys-intf/display",
     "vendor/qcom/opensource/dataservices",
     "vendor/qcom/opensource/display",
@@ -51,6 +52,8 @@ lib_fixups: lib_fixups_user_type = {
 
 
 blob_fixups: blob_fixups_user_type = {
+    'vendor/lib64/libsec-ril-impl.so': blob_fixup()
+        .replace_needed('libril_sem.so', 'libril-samsung.so'),
     (
         'vendor/lib64/hw/gatekeeper.mdfpp.so',
         'vendor/lib64/libkeymaster_helper.so',
